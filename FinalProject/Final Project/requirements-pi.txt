@@ -1,0 +1,13 @@
+sherpa-onnx
+vosk
+piper-tts
+numpy
+sounddevice
+Pillow
+requests
+opencv-python-headless==4.11.0.86
+pygame
+adafruit-blinka
+gpiod>=2.2.2,<3
+adafruit-circuitpython-apds9960
+adafruit-circuitpython-rgb-display

@@ -1,0 +1,522 @@
+<title>MIMO Assembly Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --paper: #f6f5f3;
+    --surface: #ffffff;
+    --ink: #22201e;
+    --muted: #645e57;
+    --line: #e0dcd5;
+    --arrow: #c43f28;
+    --part: #ef852b;
+    --kit: #4675d6;
+    --note-bg: #fbefe4;
+    --code-bg: #2a2725;
+    --code-ink: #f3ede6;
+    --matte: #f6f5f3;
+    --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1c1a19; --surface: #262321; --ink: #ede9e4; --muted: #aaa39b; --line: #3a3633;
+      --arrow: #f07a60; --part: #f29447; --note-bg: #33271d; --code-bg: #121110; --code-ink: #f3ede6;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1c1a19; --surface: #262321; --ink: #ede9e4; --muted: #aaa39b; --line: #3a3633;
+    --arrow: #f07a60; --part: #f29447; --note-bg: #33271d; --code-bg: #121110; --code-ink: #f3ede6;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 72px;
+    display: grid;
+    gap: 56px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+  h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 800; letter-spacing: -0.01em; }
+  h2 { font-size: 28px; font-weight: 800; }
+  h3 { font-size: 19px; font-weight: 600; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+  li::marker { color: var(--muted); }
+  strong { font-weight: 700; }
+  a { color: var(--arrow); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--part); outline-offset: 2px; }
+  code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface); border: 1px solid var(--line);
+         border-radius: 5px; padding: 1px 5px; }
+
+  .eyebrow { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: 0.12em;
+             text-transform: uppercase; color: var(--arrow); }
+
+  .intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+  .intro > div { display: grid; gap: 16px; min-width: 0; }
+  .intro .lede { font-size: 19px; color: var(--muted); max-width: 34em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fact { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px;
+          font-size: 14px; }
+  .hero { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--matte); }
+  .hero img { display: block; width: 100%; height: auto; }
+
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+            background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .legend div { display: flex; gap: 12px; align-items: center; font-size: 15px; min-width: 0; }
+  .swatch { flex: none; width: 28px; height: 20px; border-radius: 4px; background: var(--part); border: 1px solid var(--line); }
+  .swatch.kit { background: var(--kit); }
+  .legend svg { flex: none; }
+
+  nav ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { display: inline-flex; gap: 8px; align-items: baseline; text-decoration: none; color: var(--ink);
+          border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 12px; font-size: 15px; }
+  nav a span { font-family: var(--font-display); font-weight: 800; color: var(--arrow); font-variant-numeric: tabular-nums; }
+  nav a:hover { border-color: var(--arrow); }
+
+  section { display: grid; gap: 18px; scroll-margin-top: 16px; }
+  .section-head { display: grid; gap: 6px; }
+
+  .kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .kit > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+               display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .kit h3 { font-size: 16px; }
+  .kit ul { font-size: 15px; gap: 3px; }
+
+  .step { display: grid; gap: 18px; border-top: 2px solid var(--ink); padding-top: 22px; }
+  .step-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; }
+  .num { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 0.9; color: var(--arrow);
+         font-variant-numeric: tabular-nums; grid-row: span 2; }
+  .step-head .tag { font-size: 14px; color: var(--muted); }
+  .do { display: grid; gap: 14px; }
+  .do ol { padding-left: 1.4em; gap: 8px; }
+  figure { margin: 0; display: grid; gap: 8px; }
+  figure .frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--matte); }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 14px; color: var(--muted); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sub { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--muted);
+         letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .note { background: var(--note-bg); border-radius: 10px; padding: 12px 16px; font-size: 15px; display: grid; gap: 4px; }
+  .note strong { color: var(--arrow); }
+  .two-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .two-ways > div { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 16px;
+                    font-size: 15px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+
+  .cmd { background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 12px 14px;
+         display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+  .cmd pre { margin: 0; flex: 1; min-width: 0; overflow-x: auto; font-family: var(--font-mono); font-size: 13.5px;
+             line-height: 1.5; white-space: pre; }
+  .cmd button { flex: none; font: 600 13px var(--font-body); color: var(--code-bg); background: var(--code-ink);
+                border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+       color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; width: 36%; }
+
+  footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 6px; }
+
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .intro, .pair, .two-ways { grid-template-columns: 1fr; }
+    .num { font-size: 44px; }
+    .page { gap: 44px; padding-block: 28px 56px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<main class="page">
+
+  <header class="intro">
+    <div>
+      <span class="eyebrow">MIMO · desk pet · 3D printed body</span>
+      <h1>MIMO Assembly Guide</h1>
+      <p class="lede">How to put the printed parts together, step by step. Everything slides, drops, or clicks into place. No glue and no extra parts.</p>
+      <div class="facts">
+        <span class="fact">7 printed files</span>
+        <span class="fact">9 steps</span>
+        <span class="fact">Tools: small Phillips screwdriver, a mug</span>
+      </div>
+    </div>
+    <div class="hero"><img src="img/10_done.png" width="1200" height="900" alt="The finished MIMO: a square base, a head on top holding a 7 inch screen showing two big cartoon eyes, and a bar across the top of the screen."></div>
+  </header>
+
+  <div class="legend" aria-label="How to read the pictures">
+    <div><span class="swatch" aria-hidden="true"></span><span><strong>Orange</strong> is a printed part you add in that step.</span></div>
+    <div><span class="swatch kit" aria-hidden="true"></span><span><strong>Other colors</strong> (blue servo, black monitor, blue cables) are kit parts. They aren't printed.</span></div>
+    <div>
+      <svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 H24" stroke="var(--arrow)" stroke-width="5" fill="none"/><path d="M22 2 L33 10 L22 18 Z" fill="var(--arrow)"/></svg>
+      <span><strong>Red arrows</strong> show where it goes.</span>
+    </div>
+    <div><span><strong>Front</strong> is the side away from the cable notch in the base.</span></div>
+  </div>
+
+  <nav aria-label="Steps">
+    <ol>
+      <li><a href="#parts"><span>0</span>Parts</a></li>
+      <li><a href="#step-1"><span>1</span>Servo</a></li>
+      <li><a href="#step-2"><span>2</span>Center it</a></li>
+      <li><a href="#step-3"><span>3</span>Horn</a></li>
+      <li><a href="#step-4"><span>4</span>Coupler</a></li>
+      <li><a href="#step-5"><span>5</span>Rollers</a></li>
+      <li><a href="#step-6"><span>6</span>Head</a></li>
+      <li><a href="#step-7"><span>7</span>Monitor</a></li>
+      <li><a href="#step-8"><span>8</span>Top bar</a></li>
+      <li><a href="#step-9"><span>9</span>Cables</a></li>
+      <li><a href="#fixes"><span>?</span>If it doesn't fit</a></li>
+    </ol>
+  </nav>
+
+  <section id="parts">
+    <div class="section-head">
+      <span class="eyebrow">Before you start</span>
+      <h2>What you need</h2>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/0_parts.png" width="1300" height="900" loading="lazy" alt="All six printed parts laid out: the head with two tall posts, the base with a round collar in the middle, the top bar, the coupler with two pins, the roller ring, and the plate of small parts."></div>
+      <figcaption>The 7 printed files, the way they come off the printer.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="img/0b_small_parts.png" width="1200" height="760" loading="lazy" alt="The small parts plate: 12 short round rollers, 4 horn pegs, 2 short lock pins, and 2 long servo pins."></div>
+      <figcaption>The small parts plate. They come off the printer as separate pieces, so keep them in a cup. The pins look alike: the servo pins are the long ones. The 4 horn pegs aren't needed with the printed horn.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="img/0c_horn_set.png" width="1200" height="760" loading="lazy" alt="The horn set: twelve small flat printed horns in two rows of six. Each has a round hole in the middle and 1 to 6 small notches along one edge."></div>
+      <figcaption>The horn set replaces the lost servo horn. There are 6 hole sizes, marked with 1 to 6 notches along one edge, and 2 of each. Step 3 shows how to pick the one that fits.</figcaption>
+    </figure>
+    <div class="kit">
+      <div>
+        <h3>Printed</h3>
+        <ul>
+          <li>Base</li>
+          <li>Head</li>
+          <li>Top bar</li>
+          <li>Coupler</li>
+          <li>Roller ring</li>
+          <li>Small parts: 12 rollers, 2 lock pins, 2 servo pins, 4 horn pegs</li>
+          <li>Horn set: 6 hole sizes, 2 of each</li>
+        </ul>
+      </div>
+      <div>
+        <h3>From the class kit</h3>
+        <ul>
+          <li>9 g servo (its small center screw helps if you still have it, but isn't needed)</li>
+          <li>7" HDMI monitor, stand taken off</li>
+          <li>APDS-9960 light sensor</li>
+          <li>500 mm Qwiic cable</li>
+          <li>Raspberry Pi with the Servo pHAT (for step 2)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li>Small Phillips screwdriver (PH0 or PH1)</li>
+          <li>A mug, to rest the base on in step 1</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>First time printing these.</strong> Nobody has built this design yet. If a part doesn't fit, don't force it. Check <a href="#fixes">If something doesn't fit</a> at the end. Most fixes are a quick scrape with the screwdriver blade.</p>
+    </div>
+  </section>
+
+  <section class="step" id="step-1">
+    <div class="step-head">
+      <span class="num">1</span>
+      <h2>Put the servo in the base</h2>
+      <span class="tag">Base · servo · 2 long servo pins</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>Turn the base upside down and rest it on a mug. The round collar fits inside the mug, so the base doesn't rock.</li>
+        <li>Find the back: it's the side with the <strong>cable notch</strong>.</li>
+        <li>Push the servo up into its pocket with the <strong>shaft end toward the front</strong>, away from the notch. Push until its tabs touch the ledge.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/1_servo_in.png" width="1200" height="860" loading="lazy" alt="The base upside down on a mug. The servo, in blue, is lowered into the rectangular pocket with its shaft end pointing away from the cable notch."></div>
+    </figure>
+    <div class="do">
+      <span class="sub">Then lock it in</span>
+      <ol start="4">
+        <li>Hold the servo in place. Slide the <strong>2 long servo pins</strong> into the 2 small holes in the left side of the base.</li>
+        <li>Push them all the way in. They pass under the servo's tabs and click at the end.</li>
+        <li>Lay the servo cable in the groove: first toward the side, then to the back.</li>
+        <li>Turn the base right side up.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/1b_servo_pins.png" width="1200" height="820" loading="lazy" alt="The two long servo pins, in orange, sliding into two small holes in the left side of the base. The servo cable lies in a groove that runs to the back notch."></div>
+      <figcaption>If the servo bag has small screws, you can also screw the tabs in. You don't need to.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="step-2">
+    <div class="step-head">
+      <span class="num">2</span>
+      <h2>Center the servo</h2>
+      <span class="tag">Needs the Raspberry Pi · do this before the horn goes on</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>Plug the servo into <strong>channel 0</strong> on the Servo pHAT. The brown or black wire goes to GND. Plug it in before turning the Pi on.</li>
+        <li><strong>Servo power:</strong> if the Servo pHAT is connected with the Qwiic cable instead of sitting on the Pi's pins (MIMO's Mini PiTFT uses the pins), plug a 5 V USB-C power supply into the pHAT. That's the servo's only power.</li>
+        <li>Make sure MIMO isn't running, then run this on the Pi:</li>
+      </ol>
+      <div class="cmd">
+        <pre id="center-cmd">cd ~/Interactive-Lab-Hub/"Final Project" &amp;&amp; .venv/bin/python -c "from mimo.head import ServoHead; ServoHead().open()"</pre>
+        <button type="button" id="copy-btn">Copy</button>
+      </div>
+      <ol start="4">
+        <li>It prints <code>Servo: channel 0, center 100</code>. The servo moves to MIMO's center and stays there. Leave it plugged in for steps 3 and 4, and don't turn the shaft by hand.</li>
+      </ol>
+      <div class="note">
+        <p><strong>Use this command, not a plain servo command.</strong> It uses MIMO's own head code, so the horn goes on at the same center MIMO turns around (position 100), and it sets up the servo board the way MIMO does. You can't center this servo by hand, because it has no end stops.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="step-3">
+    <div class="step-head">
+      <span class="num">3</span>
+      <h2>Fit the printed horn</h2>
+      <span class="tag">Horn set · servo still plugged in and centered from step 2</span>
+    </div>
+    <div class="do">
+      <p>The servo's shaft has tiny metal teeth. The horn's hole is a little smaller than the shaft, so the teeth cut their own grooves when you press it on. That's what holds it. Shafts and printers differ a little, so you find the size where it just starts to grip, then use one size tighter.</p>
+      <ol>
+        <li><strong>Always press on the middle</strong> of the horn with the screwdriver handle, straight down. Don't push one end of the arm with your thumb. A tilted horn can feel tight when it isn't.</li>
+        <li>Start with the horn with <strong>1 notch</strong> (biggest hole). Hold it with the arm pointing <strong>left and right</strong>, set it on the shaft, and press.</li>
+        <li><strong>Slides down with hardly any push?</strong> Too loose. Pull it off and try 2 notches, then 3, and so on.</li>
+        <li><strong>The first one that grips</strong> (you have to push to get it down): pull that one off too. Then press on the <strong>next size</strong> (one more notch). That's the one you keep. Press until it stops.</li>
+        <li><strong>Won't go all the way down?</strong> If you have the servo's small center screw, tighten it through the middle hole to pull the horn down. If not, lever it off and use the spare of the size that first gripped.</li>
+        <li><strong>Check it:</strong> with the servo still powered and centered, gently twist the arm a little and let go. It should spring back. If it stays where you left it, the horn is slipping: lever it off and press on the next size.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/3_horn.png" width="1200" height="820" loading="lazy" alt="Close-up of the well in the middle of the base. The printed horn, in orange, is lowered straight down onto the servo's shaft with its arm pointing left and right."></div>
+      <figcaption>Press each horn on only once. A horn that has been pushed on and pulled off fits looser the second time, so use a fresh one. There's a spare of every size.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="step-4">
+    <div class="step-head">
+      <span class="num">4</span>
+      <h2>Put the coupler on the horn</h2>
+      <span class="tag">Coupler</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>Set the coupler on the horn with <strong>one pin to the front and one pin to the back</strong>.</li>
+        <li>The groove under the coupler goes over the horn's arm. The coupler sits on top of the arm.</li>
+        <li>No pegs needed. The 4 pegs in the small parts were only for the servo's original metal horn.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/4_coupler.png" width="1200" height="820" loading="lazy" alt="The coupler, in orange, lowered onto the printed horn. The groove on its underside lines up with the horn's arm. One tall pin points to the front, the other to the back."></div>
+      <figcaption>The coupler can slide a little along the arm. That's on purpose: it lets the head stay centered even if the servo is a bit off.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="step-5">
+    <div class="step-head">
+      <span class="num">5</span>
+      <h2>Add the rollers</h2>
+      <span class="tag">Roller ring · 10 rollers (keep the 2 spares)</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>Put the roller ring in the groove around the collar.</li>
+        <li>Put one roller in each of the 10 pockets. Lay it <strong>on its side</strong>, pointing out from the middle like a spoke on a wheel.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/5_rollers.png" width="1200" height="860" loading="lazy" alt="The roller ring, in orange, in the groove around the base's collar. Eight rollers lie on their sides in pockets, and two more are lowered into the last empty pockets."></div>
+      <figcaption>The head rolls on these, so it turns easily. No grease needed.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="step-6">
+    <div class="step-head">
+      <span class="num">6</span>
+      <h2>Put the head on</h2>
+      <span class="tag">Head · 2 short lock pins</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>First pull the support out of the round hole under the head. It's only there so the hole's flat ceiling prints cleanly.</li>
+        <li>Hold the head facing forward. The cable hook on the head goes on the same side as the notch on the base.</li>
+        <li>Lower it straight down over the collar.</li>
+        <li>Turn it slowly left and right until it drops the last 8 mm or so. That means the coupler's pins found their slots.</li>
+        <li>Check that it sits level on the rollers.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/6_head_on.png" width="1200" height="900" loading="lazy" alt="The head, in orange, held above the base and lowered straight down over the collar and rollers."></div>
+    </figure>
+    <div class="do">
+      <span class="sub">Then lock it on</span>
+      <ol start="5">
+        <li>Find the 2 small holes at the bottom of the back of the head.</li>
+        <li>Slide the <strong>2 short lock pins</strong> all the way in until they click. They pass under a ledge on the collar, so the head can turn but can't lift off.</li>
+        <li>Each lock pin fits only one hole: <strong>sloped edge on top, facing the middle</strong>. If one won't slide in, try the other pin.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/6b_lock_pins.png" width="1200" height="760" loading="lazy" alt="View from behind, low down. Two short lock pins, in orange, slide forward into two small holes at the bottom of the back of the head."></div>
+      <figcaption>Try not to twist the head by hand. That forces the servo.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="step-7">
+    <div class="step-head">
+      <span class="num">7</span>
+      <h2>Stand the monitor up</h2>
+      <span class="tag">7" monitor, stand taken off</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>Hold the head still with one hand.</li>
+        <li>Lower the monitor's bottom edge into the holder, <strong>in front of the 2 posts</strong>.</li>
+        <li>Let it lean back against the posts. Its own weight keeps it there.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/7_monitor.png" width="1200" height="900" loading="lazy" alt="Side view. The monitor is lowered bottom edge first into the holder on the head, then tilted back against the two posts."></div>
+      <figcaption>A small gap between the monitor and the front lip is normal.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="step-8">
+    <div class="step-head">
+      <span class="num">8</span>
+      <h2>Add the sensor and top bar</h2>
+      <span class="tag">Top bar · APDS-9960 sensor · Qwiic cable</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>Press the sensor board into the pocket on top of the bar, <strong>chip facing up</strong>, with its plugs toward the sides. Small ribs hold it.</li>
+        <li>Plug the Qwiic cable into the sensor from the side.</li>
+        <li>Push the bar down onto the pegs on top of the 2 posts, with its <strong>lip in front of the screen</strong>.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/8_top_bar.png" width="1200" height="820" loading="lazy" alt="Close-up of the top of the screen. The sensor board goes into a pocket on the top bar, and the top bar, in orange, is lowered onto pegs on the two posts with its lip in front of the screen."></div>
+    </figure>
+  </section>
+
+  <section class="step" id="step-9">
+    <div class="step-head">
+      <span class="num">9</span>
+      <h2>Route the cables</h2>
+      <span class="tag">Sensor cable · monitor cables</span>
+    </div>
+    <div class="do">
+      <ol>
+        <li>Run the sensor and monitor cables down the back, between the posts.</li>
+        <li>Push them one at a time through the 8 mm opening into the hook.</li>
+        <li>Lay them in the notch at the back of the base.</li>
+        <li>Leave about <strong>3 cm of slack</strong> between the hook and the notch, lifted off the base, so the head can turn.</li>
+      </ol>
+    </div>
+    <figure>
+      <div class="frame"><img src="img/9_cables.png" width="1200" height="900" loading="lazy" alt="View from behind. The cables, in blue, run from the sensor and the side of the monitor down the back, through the hook on the head, then through the notch in the base."></div>
+      <figcaption>The servo cable is short, so the Pi sits right behind MIMO.</figcaption>
+    </figure>
+  </section>
+
+  <section id="done">
+    <div class="section-head">
+      <span class="eyebrow">Done</span>
+      <h2>MIMO is built</h2>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="frame"><img src="img/10_done.png" width="1200" height="900" loading="lazy" alt="Finished MIMO facing forward with eyes on the screen."></div>
+        <figcaption>Facing forward.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="img/10b_turned.png" width="1200" height="900" loading="lazy" alt="Finished MIMO with its head turned to one side."></div>
+        <figcaption>The servo turns the head.</figcaption>
+      </figure>
+    </div>
+    <ul>
+      <li><strong>To pet or poke it:</strong> wave above the sensor or tap the top bar from above. Don't push the screen itself.</li>
+      <li><strong>To carry it:</strong> unplug the cables, then hold the base with one hand and the monitor with the other. The top bar lifts off if MIMO tips over.</li>
+      <li><strong>To take the head off:</strong> pull out the 2 lock pins at the back, then lift.</li>
+    </ul>
+  </section>
+
+  <section id="fixes">
+    <div class="section-head">
+      <span class="eyebrow">Troubleshooting</span>
+      <h2>If something doesn't fit</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>A pin is too tight</td><td>Scrape its sides with the screwdriver blade. Pins should slide in by hand.</td></tr>
+          <tr><td>Head doesn't drop onto the base</td><td>Make sure the lock pins are out and all the support is out of the hole under the head. Scrape the inside of the round hole.</td></tr>
+          <tr><td>A lock pin won't slide in</td><td>Use the other pin. Each one fits only its own side, sloped edge on top facing the middle.</td></tr>
+          <tr><td>Head rocks or isn't level</td><td>A roller is standing up or out of its pocket. Lift the head and lay it back down.</td></tr>
+          <tr><td>Head turns stiffly or jerks</td><td>Lift the head and check the rollers sit in their pockets. Scrape off any blobs on the rollers or in the groove. Swap in a spare roller if one is badly out of round.</td></tr>
+          <tr><td>Every horn slides on easily, even 6 notches</td><td>Use the 6-notch spare with the center screw if you have it. Otherwise ask for a horn set with smaller holes. It's a small, quick print.</td></tr>
+          <tr><td>Horn went on tilted</td><td>Lever it off with the screwdriver and press on the spare of the same size, straight down.</td></tr>
+          <tr><td>Coupler won't sit down over the horn's arm</td><td>Check the arm points left and right, along the groove. If it's still tight, scrape the sides of the arm.</td></tr>
+          <tr><td>Sensor board is loose in its pocket</td><td>It stays put as long as the cable isn't pulled. Route the cable down the back so it isn't.</td></tr>
+          <tr><td>Top bar doesn't go on</td><td>Scrape the pegs on the posts a little.</td></tr>
+          <tr><td>Gap between the monitor and the lips</td><td>That's normal. The monitor leans on the posts, and the lips only stop it from falling forward.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Pictures are drawn from the design files (<code>mimo_body.py</code>), not photos. Real parts may look a little different.</p>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById("copy-btn");
+    var pre = document.getElementById("center-cmd");
+    if (!btn || !pre) return;
+    function selectText() {
+      var r = document.createRange();
+      r.selectNodeContents(pre);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    }
+    btn.addEventListener("click", function () {
+      var text = pre.textContent;
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+      try {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(); btn.textContent = "Selected"; });
+      } catch (e) {
+        selectText();
+        btn.textContent = "Selected";
+      }
+    });
+  })();
+</script>
