@@ -7,7 +7,6 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 LAB3="${REPO}/Lab 3/models"
 PARAKEET="sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
 PARAKEET_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/${PARAKEET}.tar.bz2"
-VAD_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx"
 VOSK_DIR="${ROOT}/vosk/vosk-model-small-en-us-0.15"
 PIPER_DIR="${ROOT}/piper"
 VOSK_ZIP="${ROOT}/vosk-model-small-en-us-0.15.zip"
@@ -17,7 +16,7 @@ VOICE="en_US-lessac-medium.onnx"
 mkdir -p "${ROOT}" "${PIPER_DIR}"
 
 if ! python3 -c "import sherpa_onnx" >/dev/null 2>&1; then
-  echo "==> Installing the sherpa-onnx package (runs Parakeet and Silero VAD)"
+  echo "==> Installing the sherpa-onnx package (runs Parakeet)"
   python3 -m pip install sherpa-onnx
 fi
 if ! python3 -c "import piper" >/dev/null 2>&1; then
@@ -32,13 +31,6 @@ else
   wget -O "${ROOT}/${PARAKEET}.tar.bz2" "${PARAKEET_URL}"
   tar -xjf "${ROOT}/${PARAKEET}.tar.bz2" -C "${ROOT}"
   rm -f "${ROOT}/${PARAKEET}.tar.bz2"
-fi
-
-if [[ -f "${LAB3}/silero_vad.onnx" || -f "${ROOT}/silero_vad.onnx" ]]; then
-  echo "==> Silero VAD already present"
-else
-  echo "==> Downloading Silero VAD"
-  wget -O "${ROOT}/silero_vad.onnx" "${VAD_URL}"
 fi
 
 if [[ -f "${VOSK_DIR}/am/final.mdl" ]]; then

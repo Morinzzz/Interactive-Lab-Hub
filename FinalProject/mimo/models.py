@@ -16,11 +16,6 @@ PARAKEET_URL = (
     "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/"
     f"{PARAKEET_NAME}.tar.bz2"
 )
-VAD_FILES = (
-    VOICE_MODELS / "silero_vad.onnx",
-    LAB3_MODELS / "silero_vad.onnx",
-)
-VAD_URL = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx"
 
 VOSK_DIR = VOICE_MODELS / "vosk" / "vosk-model-small-en-us-0.15"
 VOSK_URL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
@@ -36,13 +31,6 @@ def find_parakeet() -> Path | None:
     for folder in PARAKEET_DIRS:
         if all((folder / name).is_file() for name in PARAKEET_FILES):
             return folder
-    return None
-
-
-def find_vad() -> Path | None:
-    for path in VAD_FILES:
-        if path.is_file():
-            return path
     return None
 
 
@@ -83,7 +71,6 @@ def _status(found) -> str:
 
 def report() -> str:
     parakeet = find_parakeet()
-    vad = find_vad()
     vosk = find_vosk()
     piper = find_piper()
     lines = [
@@ -98,20 +85,11 @@ def report() -> str:
         f"   status: {_status(parakeet)}",
         f"   download: {PARAKEET_URL}",
         "",
-        "2. Silero VAD, so MIMO knows where speech starts and stops",
-        "   file: silero_vad.onnx",
-        "   looked in:",
-    ]
-    lines.extend(f"     {path.parent}" for path in VAD_FILES)
-    lines += [
-        f"   status: {_status(vad)}",
-        f"   download: {VAD_URL}",
-        "",
-        "3. Vosk small English, only used if Parakeet is missing",
+        "2. Vosk small English, only used if Parakeet is missing",
         f"   folder: {VOSK_DIR}",
         f"   status: {_status(vosk)}",
         "",
-        "4. Piper voice, so MIMO can speak",
+        "3. Piper voice, so MIMO can speak",
         f"   file: {PIPER_NAME}",
         f"   and:  {PIPER_NAME}.json",
         "   looked in:",

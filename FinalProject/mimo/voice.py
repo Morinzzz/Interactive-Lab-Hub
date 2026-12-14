@@ -11,14 +11,14 @@ import time
 import wave
 from pathlib import Path
 
-from mimo.audio import NEAR_DB, OUT_RATE, PACE, PITCH, WINDOW, NearVoice, cartoon, louder
+from mimo.audio import LOUD_ENOUGH_DB, NEAR_DB, OUT_RATE, PACE, PITCH, WINDOW, NearVoice, cartoon, louder
 from mimo.memory import _strip_wake, is_noise
-from mimo.models import find_parakeet, find_piper, find_vad, find_vosk
+from mimo.models import find_parakeet, find_piper, find_vosk
 
 SAMPLE_RATE = 16000
 SPEECH_RMS = 450
 UNMUTE_AFTER_S = 0.4
-SPEAKER_VOLUME = 1.0
+SPEAKER_VOLUME = 0.8
 CARD_RE = re.compile(r"card \d+: (\w+)", re.IGNORECASE)
 
 
@@ -284,7 +284,6 @@ class MicInput:
             model_type="nemo_transducer",
             num_threads=4,
         )
-        vad = _silero(sherpa_onnx)
         jobs: queue.Queue = queue.Queue(maxsize=2)
         threading.Thread(
             target=self._transcribe, args=(reader, jobs), name="mimo-parakeet", daemon=True
@@ -292,7 +291,7 @@ class MicInput:
         near = NearVoice(SAMPLE_RATE)
         device = self.device or detect_mic()
         print(f"Microphone: {device}")
-        print(f"Listening for a voice at least {NEAR_DB:.0f} dB louder than the room")
+        print(f"Listening for a voice {NEAR_DB:.0f} dB louder than the room, or louder than {LOUD_ENOUGH_DB:.0f} dB")
         shown = None
         shown_at = 0.0
         while not self._stop.is_set():
@@ -306,14 +305,11 @@ class MicInput:
                 if self._muted.is_set():
                     if not muted:
                         near.reset()
-                        if vad is not None:
-                            vad.reset()
                         muted = True
                     continue
                 muted = False
                 window = np.frombuffer(data, dtype=np.int16).astype(np.float32) / 32768.0
-                speech = vad.is_speech(window) if vad is not None else True
-                heard = near.feed(window, speech)
+                heard = near.feed(window)
                 if heard is not None:
                     _offer(jobs, heard)
                 shown, shown_at = _show_room(near, shown, shown_at)
@@ -413,21 +409,6 @@ def _has_sherpa() -> bool:
     except ImportError:
         return False
     return True
-
-
-def _silero(sherpa_onnx):
-    path = find_vad()
-    if path is None:
-        print("Silero VAD is not installed, so loudness alone decides what is speech.")
-        return None
-    config = sherpa_onnx.VadModelConfig()
-    config.silero_vad.model = str(path)
-    config.silero_vad.threshold = 0.5
-    config.silero_vad.min_speech_duration = 0.06
-    config.silero_vad.min_silence_duration = 0.15
-    config.silero_vad.window_size = WINDOW
-    config.sample_rate = SAMPLE_RATE
-    return sherpa_onnx.VadModel.create(config)
 
 
 def _offer(jobs: queue.Queue, item) -> None:

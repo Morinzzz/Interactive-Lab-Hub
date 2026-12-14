@@ -120,6 +120,12 @@ class HearingInALoudRoom(unittest.TestCase):
         self.assertGreaterEqual(len(heard), 1)
         self.assertLess(heard[0].seconds, 2.5)
 
+    def test_a_close_voice_counts_even_when_the_room_is_very_loud(self):
+        near = NearVoice(MIC)
+        self.assertEqual(listen(near, noise(25, MIC, -14)), [])
+        heard = listen(near, np.concatenate([voice(1.5, -6, -14), noise(2, MIC, -14, seed=2)]))
+        self.assertEqual(len(heard), 1)
+
     def test_endless_talk_is_cut_at_ten_seconds(self):
         near = NearVoice(MIC)
         listen(near, noise(5, MIC, -60))

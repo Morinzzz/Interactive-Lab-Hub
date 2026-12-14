@@ -15,6 +15,7 @@ PEAK = 0.97
 WINDOW = 512
 NEAR_DB = 10.0
 QUIET_DB = -45.0
+LOUD_ENOUGH_DB = -9.0
 TALKER_DB = 10.0
 ROOM_S = 20.0
 END_S = 0.6
@@ -97,10 +98,12 @@ class NearVoice:
     START_NEED = 3
     LEAST_NEAR = 6
 
-    def __init__(self, rate: int = 16000, near_db: float = NEAR_DB, quiet_db: float = QUIET_DB) -> None:
+    def __init__(self, rate: int = 16000, near_db: float = NEAR_DB, quiet_db: float = QUIET_DB,
+                 loud_db: float = LOUD_ENOUGH_DB) -> None:
         self.rate = rate
         self.near_db = near_db
         self.quiet_db = quiet_db
+        self.loud_db = loud_db
         per_s = rate / WINDOW
         self._room = deque(maxlen=max(1, int(ROOM_S * per_s)))
         self._room_after = max(1, int(per_s))
@@ -118,7 +121,7 @@ class NearVoice:
     def needed_db(self) -> float:
         if self.room_db is None:
             return self.quiet_db
-        return max(self.room_db + self.near_db, self.quiet_db)
+        return min(max(self.room_db + self.near_db, self.quiet_db), self.loud_db)
 
     @property
     def hearing(self) -> bool:
