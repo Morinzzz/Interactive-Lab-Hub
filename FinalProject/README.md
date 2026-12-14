@@ -4,7 +4,7 @@
 
 ![MIMO on the desk](docs/photos/mimo_front.jpg)
 
-**Video:** [MIMO being tested (78 s)](docs/mimo_testing_video.mp4)
+**Video:** [MIMO being tested (78 s)](https://drive.google.com/file/d/1joJaAHJbDKclMF_dCqwd3ZfaugE8nCiB/view?usp=sharing)
 
 MIMO is a small desk pet. Its face is a 7 inch screen. It notices when someone comes close, turns its head to follow them, likes pats, gets grumpy when it is poked, and answers questions in a small cartoon voice. It also remembers how it has been treated: the same poke means something different after a few pats. Everything runs on one Raspberry Pi 5, with no internet needed.
 
@@ -259,7 +259,9 @@ Python 3.11, pygame, OpenCV, sherpa-onnx (Parakeet speech to text), Piper (text 
 
 ## 5. Video and testing
 
-**[Watch the video (78 s, 15 MB)](docs/mimo_testing_video.mp4)**
+**[Watch the video (78 s)](https://drive.google.com/file/d/1joJaAHJbDKclMF_dCqwd3ZfaugE8nCiB/view?usp=sharing)**
+
+A copy is also in [`docs/mimo_testing_video.mp4`](docs/mimo_testing_video.mp4).
 
 ![MIMO set up for testing](docs/photos/mimo_setup.jpg)
 
