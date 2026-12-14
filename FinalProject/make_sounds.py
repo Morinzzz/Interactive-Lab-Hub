@@ -1,3 +1,5 @@
+"""Makes the short sound for each mood in sounds/."""
+
 import math
 import struct
 import wave
@@ -6,6 +8,7 @@ from pathlib import Path
 RATE = 22050
 FOLDER = Path(__file__).resolve().parent / "sounds"
 
+# each sound is a list of notes: (start Hz, end Hz, seconds, volume)
 SOUNDS = {
     "curious": [(500, 900, 0.18, 0.5)],
     "happy": [(700, 1100, 0.09, 0.5), (0, 0, 0.04, 0), (900, 1400, 0.12, 0.5)],
@@ -31,6 +34,7 @@ def note(start, end, seconds, volume):
 
 
 def main():
+    """Write one .wav file per mood."""
     FOLDER.mkdir(exist_ok=True)
     for name, notes in SOUNDS.items():
         samples = []

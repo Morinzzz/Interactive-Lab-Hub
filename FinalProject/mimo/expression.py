@@ -1,3 +1,5 @@
+"""MIMO's face, eye animations, and mood sounds."""
+
 from __future__ import annotations
 
 import math
@@ -8,9 +10,10 @@ from pathlib import Path
 
 from mimo.hardware import DISPLAY_ROTATION
 
-SOUNDS = Path(__file__).resolve().parents[1] / "sounds"
-PREVIEW = Path(__file__).resolve().parents[1] / "preview"
+SOUNDS = Path(__file__).resolve().parents[1] / "sounds"  # folder with the mood sounds
+PREVIEW = Path(__file__).resolve().parents[1] / "preview"  # where --demo saves face pictures
 
+# text faces for the terminal
 EYES = {
     "idle": "( o   o )",
     "curious": "( O   O )",
@@ -22,6 +25,7 @@ EYES = {
 }
 
 class Face:
+    """Draws and animates the face."""
     def __init__(self, display=None) -> None:
         self.display = display
         self.emotion = "idle"
@@ -169,6 +173,7 @@ class Face:
 
 
 class Sounds:
+    """Plays a short sound for each mood."""
     def __init__(self, folder: Path = SOUNDS) -> None:
         self.folder = folder
 
@@ -188,6 +193,7 @@ class Sounds:
             pass
 
 
+# where the eyes look for each mood
 GAZE = {
     "idle": (0.0, 0.0),
     "curious": (0.0, -0.85),
@@ -198,9 +204,9 @@ GAZE = {
     "sleepy": (0.0, 0.35),
 }
 
-SCHEMES = ("pitft", "hct")
-ALONE_SCENES = ("look", "hum", "yawn", "chase", "doze", "stretch")
-ALONE_SCENE_S = 5.0
+SCHEMES = ("pitft", "hct")  # small screen and 7 inch screen
+ALONE_SCENES = ("look", "hum", "yawn", "chase", "doze", "stretch")  # what MIMO does when left alone
+ALONE_SCENE_S = 5.0  # seconds per scene
 
 
 def draw_face(
@@ -211,6 +217,7 @@ def draw_face(
     scheme: str = "pitft",
     pose: dict | None = None,
 ):
+    """Draw one face picture."""
     try:
         from PIL import Image, ImageDraw
     except ImportError:
@@ -567,6 +574,7 @@ def _zee(draw, x, y, scale, color) -> None:
 
 
 def save_previews(folder: Path = PREVIEW) -> list[Path]:
+    """Save a picture of every face to preview/."""
     written = []
     for scheme in SCHEMES:
         dest = folder / scheme

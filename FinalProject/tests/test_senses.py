@@ -1,3 +1,5 @@
+"""Tests for the light sensor events."""
+
 import unittest
 
 from mimo import senses as S

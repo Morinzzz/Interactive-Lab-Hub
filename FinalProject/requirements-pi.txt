@@ -1,3 +1,4 @@
+# Python packages for MIMO on the Pi
 sherpa-onnx
 vosk
 piper-tts

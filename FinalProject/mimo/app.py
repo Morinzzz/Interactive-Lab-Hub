@@ -1,3 +1,5 @@
+"""Main program: connects the senses to the mood, face, voice, and head."""
+
 from __future__ import annotations
 
 import argparse
@@ -29,10 +31,11 @@ Commands, one per line:
 Anything else is something they said. A question is answered by the local model.
 """.strip()
 
-LISTEN_WHEN_SEEN = True
-SEEN_FOR_S = 10.0
-SEEN_PERCENT = 25
+LISTEN_WHEN_SEEN = True  # only listen when a face was seen recently
+SEEN_FOR_S = 10.0  # seconds a seen face counts
+SEEN_PERCENT = 25  # share of recent camera frames with a face
 
+# the mood story: event, words, expected face, expected score
 DEMO = (
     ("approach", "", "curious", 0),
     ("pet", "", "happy", 1),
@@ -78,6 +81,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def run_demo() -> int:
+    """Play the mood story and check each step."""
     memory = Memory()
     face = Face()
     shown = "idle"
@@ -107,6 +111,7 @@ def run_demo() -> int:
 
 
 def run_keyboard() -> int:
+    """Try MIMO on a computer by typing events."""
     print(HELP)
     print("This is the local stand-in. The light sensor starts with --pi on the Raspberry Pi.")
     pet = Pet(Memory(), Face(), Speaker(Sounds(), Mouth()))
@@ -160,6 +165,7 @@ def run_voice_only(mic_name: str | None) -> int:
 
 
 def for_mimo(text: str, seen_at: float | None, now: float, camera_ready: bool = True) -> bool:
+    """Speech counts if a face was seen recently or it starts with "hey MIMO"."""
     if not LISTEN_WHEN_SEEN or not camera_ready:
         return True
     if seen_at is not None and now - seen_at <= SEEN_FOR_S:
@@ -174,6 +180,7 @@ def _load_model_early(pet) -> None:
 
 
 def run_pi(use_voice: bool, mic_name: str | None) -> int:
+    """Run MIMO on the Pi with all its parts."""
     board = Hardware()
     board.open_all()
     for note in board.notes:
@@ -280,6 +287,7 @@ def run_tune() -> int:
 
 
 def run_body() -> int:
+    """Check the screens, the head, the sensor, and the camera."""
     board = Hardware()
     board.open_all()
     for note in board.notes:
@@ -366,6 +374,7 @@ def _print(text: str) -> None:
 
 
 class Pet:
+    """Turns each event into a reaction: face, sound, words, and head."""
     def __init__(self, memory, face, speaker, answerer=None, head=None) -> None:
         self.memory = memory
         self.face = face

@@ -1,3 +1,5 @@
+"""Finds faces with the webcam."""
+
 from __future__ import annotations
 
 import threading
@@ -6,16 +8,17 @@ import time
 from mimo.memory import Event
 
 
-GONE_HOLD_S = 8.0
-ALONE_AFTER_S = 60.0
-FACE_WEIGHT = 2.0
-SURE_PERCENT = 50
-SURE_WINDOW = 8
-SURE_HOLD_PERCENT = 25
-LEAVE_LOWS = 6
+GONE_HOLD_S = 8.0  # no face this long before greeting again
+ALONE_AFTER_S = 60.0  # play alone after no one for this long
+FACE_WEIGHT = 2.0  # minimum face detector confidence
+SURE_PERCENT = 50  # share of frames with a face to say "I see you"
+SURE_WINDOW = 8  # frames looked at
+SURE_HOLD_PERCENT = 25  # small dips don't count as leaving
+LEAVE_LOWS = 6  # frames without a face before they left
 
 
 class PortraitSense:
+    """Turns face counts into "face appeared" and "face gone" events."""
     def __init__(self) -> None:
         self.seen = False
         self.missing_since: float | None = None
@@ -56,6 +59,7 @@ def sure_percent(hits: list[bool], window: int = SURE_WINDOW) -> int:
 
 
 class AloneClock:
+    """Tells when MIMO has been alone for a while."""
     def __init__(self, wait: float = ALONE_AFTER_S) -> None:
         self.wait = wait
         self.seen_at: float | None = None
@@ -72,6 +76,7 @@ class AloneClock:
 
 
 def frame_face(frame, cascade) -> float | None:
+    """Where the face is in the picture: -1 left, 0 middle, 1 right."""
     import cv2
 
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -106,6 +111,7 @@ def frame_is_person(frame, cascade) -> bool:
 
 
 class FaceCamera:
+    """Reads the webcam and finds faces in the background."""
     def __init__(self, device: str = "/dev/video0") -> None:
         self.device = device
         self._count = 0

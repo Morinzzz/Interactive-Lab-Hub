@@ -1,3 +1,5 @@
+"""Listening (Parakeet) and speaking (Piper)."""
+
 from __future__ import annotations
 
 import json
@@ -15,14 +17,15 @@ from mimo.audio import LOUD_ENOUGH_DB, NEAR_DB, OUT_RATE, PACE, PITCH, WINDOW, N
 from mimo.memory import _strip_wake, is_noise
 from mimo.models import find_parakeet, find_piper, find_vosk
 
-SAMPLE_RATE = 16000
-SPEECH_RMS = 450
-UNMUTE_AFTER_S = 0.4
-SPEAKER_VOLUME = 0.8
+SAMPLE_RATE = 16000  # mic sample rate
+SPEECH_RMS = 450  # speech level for the old Vosk backup
+UNMUTE_AFTER_S = 0.4  # wait after talking so MIMO doesn't hear itself
+SPEAKER_VOLUME = 0.8  # 1.0 is the loudest
 CARD_RE = re.compile(r"card \d+: (\w+)", re.IGNORECASE)
 
 
 class Speaker:
+    """Plays sounds and speech without stopping the rest of MIMO."""
     def __init__(self, sounds, mouth) -> None:
         self.sounds = sounds
         self.mouth = mouth
@@ -78,6 +81,7 @@ class Speaker:
 
 
 class Mouth:
+    """Speaks a line in the cartoon voice."""
     def __init__(self, ear: MicInput | None = None, pitch: float = PITCH) -> None:
         self.ear = ear
         self.pitch = pitch
@@ -165,6 +169,7 @@ def play(audio, rate: int) -> None:
 
 
 def set_speaker_volume(level: float | None) -> None:
+    """Set the speaker volume (1.0 is the loudest)."""
     if level is None or not sys.platform.startswith("linux"):
         return
     percent = f"{round(level * 100)}%"
@@ -207,6 +212,7 @@ def _speaker_cards() -> list[str]:
 
 
 class MicInput:
+    """Listens to the mic and turns speech into text."""
     def __init__(self, device: str | None = None) -> None:
         self.device = device
         self._queue: queue.Queue[str] = queue.Queue()
@@ -450,6 +456,7 @@ def _rms(data: bytes) -> float:
 
 
 def detect_mic() -> str:
+    """Find the webcam microphone."""
     if not shutil.which("arecord"):
         sys.exit("arecord is not on this machine. Voice input runs on the Pi.")
     listing = subprocess.run(

@@ -1,3 +1,5 @@
+"""Tests for the mood story, the face, and the speaker."""
+
 import threading
 import time
 import unittest

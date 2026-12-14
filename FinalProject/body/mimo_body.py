@@ -1,3 +1,5 @@
+"""Designs MIMO's 3D printed body and saves the print files. Run: python mimo_body.py"""
+
 import math
 import sys
 from pathlib import Path
@@ -6,13 +8,16 @@ import numpy as np
 from manifold3d import CrossSection, Manifold, OpType
 
 HERE = Path(__file__).resolve().parent
+# smoothness of round parts
 SEG = 96
 
+# part sizes from store listings, and the range each fit must work for
 SCREEN_W, SCREEN_H, SCREEN_T = 165.1, 103.9, 10.0
 SCREEN_W_RANGE = (162.0, 170.5)
 SCREEN_T_RANGE = (8.5, 12.0)
 SCREEN_H_RANGE = (101.5, 106.0)
 
+# the kit servo
 SERVO_L_MAX, SERVO_W_MAX = 23.1, 13.0
 SERVO_TABS_MAX = 33.0
 SERVO_HOLES = (27.4, 28.4)
@@ -24,6 +29,7 @@ SHAFT_OFF_MAX = 1.0
 HORN_REACH_MAX = 19.0
 HORN_HOLE_R = (5.5, 8.5)
 
+# the printed servo horns: six hole sizes
 HORN_HOLES = (5.00, 4.85, 4.70, 4.55, 4.40, 4.25)
 SPLINE_OD_RANGE = (4.5, 5.0)
 HOLE_SHRINK_RANGE = (0.0, 0.3)
@@ -38,29 +44,35 @@ PH_HUB_R = 4.2
 PH_SCREW_R = 1.2
 PH_NOTCH_X = (9.4, 7.4, 5.4, -5.4, -7.4, -9.4)
 
+# the light sensor board
 SENSOR_BOARD = (25.4, 17.8)
 
+# walls and small edge details
 WALL = 2.4
 FOOT = 0.6
 LEAD = 2.0
 
+# the base and the collar the head turns on
 BASE_W, BASE_D, BASE_H, BASE_R = 160.0, 130.0, 35.0, 20.0
 COLLAR_IN, COLLAR_OUT, COLLAR_H = 20.0, 23.0, 7.0
 FLANGE_R, FLANGE_Z = 25.5, 5.0
 WELL_FLOOR = -8.0
 
+# the rollers the head rolls on
 ROLLER_D, ROLLER_L, N_ROLLERS = 6.0, 5.0, 10
 ROLLER_R = 30.0
 RACE_IN, RACE_OUT = 26.0, 34.0
 RACE_FLOOR = -ROLLER_D
 CAGE_IN, CAGE_OUT, CAGE_H = 26.4, 33.6, 3.0
 
+# inside of the head, and the keys for the lock pins
 CAVITY_R = FLANGE_R + 0.6
 KEY_X = 25.4
 KEY_W, KEY_T = 4.0, 3.2
 KEY_Z0 = 1.0
 KEY_FRONT = -14.0
 
+# the screen holder: lean, lips, posts, and top bar
 PED_W, PED_D, PED_H, PED_R = 176.0, 64.0, 38.0, 10.0
 LEAN = 8.0
 GAP = SCREEN_T_RANGE[1] + 0.5
@@ -75,6 +87,7 @@ PEG = (8.0, 4.0, 6.0)
 BAR_T = 5.0
 BAR_LIP = 7.5
 
+# the coupler, pins, and slots that let the servo turn the head
 COUPLER_T = 4.5
 GROOVE_D = 2.0
 PIN_R, PIN_Y = 4.0, 11.0
@@ -91,8 +104,10 @@ BRIDGE_OK = 4.0
 CONE_Z = COLLAR_H + 1.0
 CONE_TOP = CONE_Z + (CAVITY_R - 15.0)
 
+# how far the head turns each way in the checks (degrees)
 TURN = 40.0
 
+# heights and positions worked out from the sizes above
 BASE_TOP = -2.0
 BASE_BOT = BASE_TOP - BASE_H
 HORN_TOP = 0.0

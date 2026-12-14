@@ -1,3 +1,4 @@
+# The main .gitignore hides files starting with __, so keep these
 !__init__.py
 !__main__.py
 preview/

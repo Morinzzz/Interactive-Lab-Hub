@@ -1,30 +1,35 @@
+"""Sound tools: the cartoon voice, louder speech, and hearing the person in front of MIMO."""
+
 from __future__ import annotations
 
 import math
 from collections import deque
 from dataclasses import dataclass
 
-PITCH = 1.45
-PACE = 1.1
-OUT_RATE = 48000
-LOW_CUT_HZ = 180.0
+PITCH = 1.45  # 1.0 is a normal voice, 1.45 a cartoon cat
+PACE = 1.1  # speaking speed
+OUT_RATE = 48000  # speaker sample rate
+LOW_CUT_HZ = 180.0  # cut bass the small speaker can't play
+# make quiet sounds louder so speech carries
 SQUEEZE_DB = -24.0
 SQUEEZE_RATIO = 4.0
-PEAK = 0.97
+PEAK = 0.97  # loudest level, just under the maximum
 
-WINDOW = 512
-NEAR_DB = 10.0
-QUIET_DB = -45.0
-LOUD_ENOUGH_DB = -9.0
-TALKER_DB = 10.0
-ROOM_S = 20.0
-END_S = 0.6
-LONGEST_S = 10.0
+WINDOW = 512  # 32 ms of audio at 16 kHz
+NEAR_DB = 10.0  # a voice must be this much louder than the room
+QUIET_DB = -45.0  # in a silent room, quieter than this is not talk
+LOUD_ENOUGH_DB = -9.0  # a voice this loud always counts
+TALKER_DB = 10.0  # quieter voices behind the speaker are ignored
+ROOM_S = 20.0  # seconds used to measure the room
+END_S = 0.6  # this much quiet ends a sentence
+LONGEST_S = 10.0  # longest sentence
+# audio kept before and after the words
 BEFORE_S = 0.3
 AFTER_S = 0.2
 
 
 def level_db(samples) -> float:
+    """How loud a clip is, in dB."""
     import numpy as np
 
     if len(samples) == 0:
@@ -35,6 +40,7 @@ def level_db(samples) -> float:
 
 def cartoon(samples, rate: int, pitch: float = PITCH, out_rate: int = OUT_RATE,
             low_cut: float = LOW_CUT_HZ):
+    """Raise the pitch into a cartoon voice."""
     import numpy as np
 
     x = np.asarray(samples, dtype=np.float64)
@@ -57,6 +63,7 @@ def cartoon(samples, rate: int, pitch: float = PITCH, out_rate: int = OUT_RATE,
 
 def louder(samples, rate: int, squeeze_db: float = SQUEEZE_DB,
            ratio: float = SQUEEZE_RATIO, peak: float = PEAK):
+    """Make speech louder and clearer."""
     import numpy as np
 
     x = np.asarray(samples, dtype=np.float64)
@@ -88,12 +95,14 @@ def louder(samples, rate: int, squeeze_db: float = SQUEEZE_DB,
 
 @dataclass
 class Heard:
+    """One thing someone said, and how loud it was."""
     samples: object
     seconds: float
     over_db: float
 
 
 class NearVoice:
+    """Cuts the mic sound into sentences said close to MIMO."""
     START_OF = 5
     START_NEED = 3
     LEAST_NEAR = 6

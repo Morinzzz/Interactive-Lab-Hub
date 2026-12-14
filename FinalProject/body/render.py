@@ -1,3 +1,5 @@
+"""Draws the pictures of the body in renders/."""
+
 import math
 
 import numpy as np

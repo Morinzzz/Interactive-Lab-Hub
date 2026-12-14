@@ -1,3 +1,5 @@
+"""Tests for the screens."""
+
 import unittest
 
 from mimo.screens import HCT_SIZE, PITFT_SIZE, edid_is_hct, screen_kind, status_image, status_lines

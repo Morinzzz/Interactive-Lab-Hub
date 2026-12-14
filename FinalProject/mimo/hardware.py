@@ -1,3 +1,5 @@
+"""Opens the screens, the servo board, and the light sensor."""
+
 from __future__ import annotations
 
 import subprocess
@@ -6,15 +8,16 @@ import time
 from mimo.head import ServoHead
 from mimo.screens import detect_screen, open_hct_screen
 
-DISPLAY_ROTATION = 90
+DISPLAY_ROTATION = 90  # Mini PiTFT rotation
 
-LIGHT_CYCLES = 18
-PROX_GAIN = 0
-PROX_PULSES = 0x87
+LIGHT_CYCLES = 18  # 50 ms per reading, so quick pokes are caught
+PROX_GAIN = 0  # low gain so taps don't blur together
+PROX_PULSES = 0x87  # stronger proximity pulses
 PPULSE_REGISTER = 0x8E
 
 
 class LightSensor:
+    """Reads proximity and light from the APDS-9960."""
     def __init__(self, sensor) -> None:
         self.sensor = sensor
 
@@ -23,6 +26,7 @@ class LightSensor:
 
 
 class Hardware:
+    """Opens every part. A missing part is noted, not fatal."""
     def __init__(self) -> None:
         self.light = None
         self.display = None

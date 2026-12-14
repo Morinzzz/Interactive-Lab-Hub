@@ -1,3 +1,5 @@
+"""MIMO's mood: what each event and sentence means."""
+
 from __future__ import annotations
 
 import re
@@ -5,18 +7,21 @@ import time
 from dataclasses import dataclass
 
 
+# mood score range
 SCORE_MIN = -5
 SCORE_MAX = 5
 
 
 @dataclass(frozen=True)
 class Event:
+    """Something that happened: a pat, a poke, speech, and so on."""
     kind: str
     text: str = ""
 
 
 @dataclass(frozen=True)
 class Reaction:
+    """What MIMO does about it."""
     emotion: str | None
     line: str | None
     mood: str
@@ -26,7 +31,7 @@ class Reaction:
     gesture: str | None = None
 
 
-_QUESTION_WORDS = ("what", "who", "why", "where", "when", "which", "whose", "how")
+_QUESTION_WORDS = ("what", "who", "why", "where", "when", "which", "whose", "how")  # words that start a question
 _QUESTION_PHRASES = (
     "can you", "could you", "tell me", "do you",
     "what's", "whats", "where's", "wheres",
@@ -34,6 +39,7 @@ _QUESTION_PHRASES = (
 
 
 def asks_question(text: str) -> bool:
+    """True for a real question."""
     if "?" in text:
         return True
     said = " ".join(text.lower().split())
@@ -44,7 +50,7 @@ def asks_question(text: str) -> bool:
     return any(said == phrase or said.startswith(phrase + " ") for phrase in _QUESTION_PHRASES)
 
 
-_GREET = {"hi", "hey", "hello", "high", "hay"}
+_GREET = {"hi", "hey", "hello", "high", "hay"}  # hello words, and ways the name MIMO gets misheard
 _NAME = {
     "mimo", "memo", "mino", "meemo", "nemo", "nimo", "milo", "mio",
     "momo", "mama", "nano", "neemo", "me", "mo", "mow",
@@ -63,22 +69,25 @@ _NOT_NAME = {
     "the", "a", "to", "please", "there", "good", "nice", "stop", "sorry",
     "not", "never", "dont", "don't",
 }
-LISTEN_FOR_S = 15.0
+LISTEN_FOR_S = 15.0  # after "hey MIMO", listen this long
+# leftover sounds right after the name
 _NOT_A_QUESTION = {
     "now", "know", "not", "no", "me", "my", "a", "the", "mom", "man",
     "ma", "uh", "um", "by", "but", "boy", "jaime", "jamie", "jimmy", "meow",
 }
+# single words that are usually just noise
 _NOISE = {
     "by", "but", "boy", "bear", "uh", "um", "ah", "eh", "hmm",
     "the", "a", "an", "and", "it", "to", "of", "right", "yeah", "ya",
 }
-CUTE_PATS = 5
-PAT_GAP_S = 12.0
-CALM_AFTER_S = 20.0
-GREET_AGAIN_S = 8.0
+CUTE_PATS = 5  # pats before "That's enough."
+PAT_GAP_S = 12.0  # a break this long resets the pat count
+CALM_AFTER_S = 20.0  # calm down after being upset
+GREET_AGAIN_S = 8.0  # say hi again after someone was gone this long
 
 
 def _strip_wake(text: str) -> str | None:
+    """Find "hey MIMO" and return what was said after it."""
     words = re.findall(r"[a-z']+", text.lower())
     if not words:
         return None
@@ -161,12 +170,13 @@ def _has(text: str, phrases: tuple[str, ...]) -> bool:
     return any(f" {phrase} " in padded for phrase in phrases)
 
 
-_SCOLD_ANYWHERE = ("stop", "go away", "quit it", "cut it out", "leave me alone", "bad mimo")
+_SCOLD_ANYWHERE = ("stop", "go away", "quit it", "cut it out", "leave me alone", "bad mimo")  # scolding words
 _SCOLD_START = {"no", "bad", "dont", "don't", "quit"}
 _NOT_SCOLDING = {"no problem", "no worries", "no thanks", "no thank you", "no way"}
 
 
 def scolds(text: str) -> bool:
+    """True for scolding words like "stop" or "bad MIMO"."""
     words = re.findall(r"[a-z']+", text.lower())
     said = " ".join(words)
     if _has(said, _SCOLD_ANYWHERE):
@@ -175,6 +185,7 @@ def scolds(text: str) -> bool:
 
 
 class Memory:
+    """Keeps the mood score and decides each reaction."""
     def __init__(self) -> None:
         self.score = 0
         self.listening = False

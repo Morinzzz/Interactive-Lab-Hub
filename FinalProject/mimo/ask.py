@@ -1,14 +1,17 @@
+"""Answers questions with a small AI model running on the Pi (Ollama)."""
+
 from __future__ import annotations
 
 import json
 import re
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-MODEL = "qwen3:0.6b"
-NUM_PREDICT = 60
-MAX_WORDS = 30
-KEEP_ALIVE = "24h"
-MAKERS = "two students in an interactive device design class"
+MODEL = "qwen3:0.6b"  # the local AI model
+NUM_PREDICT = 60  # most tokens per answer
+MAX_WORDS = 30  # longest answer MIMO says
+KEEP_ALIVE = "24h"  # keep the model loaded all day
+MAKERS = "two students in an interactive device design class"  # used to answer "who made you?"
+# MIMO's personality and rules for the model
 SYSTEM = (
     "You are MIMO, a cheerful robot desk pet who is 10 years old. "
     "You see people with a camera, turn your head to follow them, and love pats. "
@@ -22,6 +25,7 @@ SYSTEM = (
     "Q: How many legs does a dog have? A: A dog has four legs.\n"
     "Q: What can you do? A: I can watch you, turn my head to follow you, and chat with you!"
 )
+# the model can't tell jokes, so MIMO has its own
 JOKES = (
     "Why did the cat sit on the computer? To keep an eye on the mouse!",
     "What do you call a pile of kittens? A meow-ntain!",
@@ -47,6 +51,7 @@ _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
 class Answerer:
+    """Asks the model and cleans up the reply."""
     def __init__(self, poster=None, model: str = MODEL, timeout: float = 45) -> None:
         self.poster = poster
         self.model = model
@@ -106,12 +111,14 @@ def _tidy(reply: str) -> str:
 
 
 def speakable(text: str) -> str:
+    """Remove emoji and symbols the voice can't say."""
     text = text.replace("\u2019", "'").replace("\u2018", "'")
     kept = re.sub(r"[^\w\s.,!?'\-]", " ", text, flags=re.UNICODE)
     return " ".join(kept.split())
 
 
 def short(text: str) -> str:
+    """Keep one sentence, or two for a joke."""
     text = " ".join(text.split())
     if not text:
         return ""

@@ -1,3 +1,5 @@
+"""Draws the step-by-step assembly pictures in guide/."""
+
 import math
 from pathlib import Path
 

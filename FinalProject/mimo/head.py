@@ -1,17 +1,20 @@
+"""Turns MIMO's head with the servo: follow a face, shake, and sway."""
+
 from __future__ import annotations
 
 import math
 
-CHANNEL = 0
-CENTER = 100.0
-TRAVEL = 180
-LIMIT = 45.0
-LOOK_SIGN = 1.0
-TRACK_DEG_PER_S = 150.0
-RETURN_AFTER_S = 6.0
-RETURN_DEG_PER_S = 30.0
-DEADZONE = 0.08
-MAX_DT = 0.12
+CHANNEL = 0  # servo plug on the Servo pHAT
+CENTER = 100.0  # head facing forward
+TRAVEL = 180  # servo position range
+LIMIT = 45.0  # how far it turns each way
+LOOK_SIGN = 1.0  # set to -1.0 if the head turns away from people
+TRACK_DEG_PER_S = 150.0  # turning speed when following
+RETURN_AFTER_S = 6.0  # back to center after no face this long
+RETURN_DEG_PER_S = 30.0  # speed going back to center
+DEADZONE = 0.08  # close enough to the middle, no need to turn
+MAX_DT = 0.12  # largest time step per update
+# head shake (no) and slow sway (happy)
 SHAKE_S = 1.2
 SHAKE_AMP = 16.0
 SHAKE_HZ = 2.2
@@ -31,6 +34,7 @@ def _slew(current: float, target: float, step: float) -> float:
 
 
 class HeadMotion:
+    """Works out the head angle over time."""
     def __init__(self) -> None:
         self.angle = CENTER
         self._error: float | None = None
@@ -97,6 +101,7 @@ def _drive(hat) -> None:
 
 
 class ServoHead:
+    """Sends the head angle to the servo."""
     def __init__(self) -> None:
         self.motion = HeadMotion()
         self._hat = None

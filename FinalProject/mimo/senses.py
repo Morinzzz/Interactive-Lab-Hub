@@ -1,31 +1,34 @@
+"""Turns light sensor readings into events: someone near, a pat, a poke, leaving."""
+
 from __future__ import annotations
 
 import time
 
 from mimo.memory import Event
 
-HAND_ON = 40
-HAND_OFF = 20
-TOUCH_LEVEL = 200
-RELEASE = 0.5
-NEAR_HOLD_S = 0.4
-HAND_SAMPLES = 2
-PET_HOLD_S = 1.0
-STROKE_S = 0.35
-PET_REPEAT_S = 2.0
-PET_MAX = 4
-HAND_MAX_S = 30.0
-PROX_TOP = 255
+HAND_ON = 40  # hand about 4-5 cm away
+HAND_OFF = 20  # hand moved away
+TOUCH_LEVEL = 200  # hand touching the sensor
+RELEASE = 0.5  # pulling back this much counts as letting go
+NEAR_HOLD_S = 0.4  # hand nearby this long means someone is there
+HAND_SAMPLES = 2  # readings in a row before a hand counts
+PET_HOLD_S = 1.0  # a pet lasts longer than a tap
+STROKE_S = 0.35  # shorter than this is a poke
+PET_REPEAT_S = 2.0  # time between pets while the hand stays
+PET_MAX = 4  # most pets per hold
+HAND_MAX_S = 30.0  # close this long means an object, not a hand
+PROX_TOP = 255  # highest proximity reading
 
-SHADOW_ON = 0.75
-SHADOW_OFF = 0.88
-SHADOW_HOLD_S = 0.4
-DIM_MAX_S = 60.0
-MIN_LIGHT = 30
+SHADOW_ON = 0.75  # darker than 75% of normal means someone is near
+SHADOW_OFF = 0.88  # back above 88% means they left
+SHADOW_HOLD_S = 0.4  # a shadow must last this long
+DIM_MAX_S = 60.0  # dim this long means the room got darker
+MIN_LIGHT = 30  # too dark to see shadows
 
-LEAVE_HOLD_S = 1.0
-IGNORE_AFTER_S = 60.0
+LEAVE_HOLD_S = 1.0  # gone this long means they left
+IGNORE_AFTER_S = 60.0  # alone this long means MIMO is ignored
 
+# how fast MIMO learns the room's normal light and distance
 LEARN_FAST_S = 1.0
 LEARN_SLOW_S = 10.0
 
@@ -35,6 +38,7 @@ def _blend(dt: float, seconds: float) -> float:
 
 
 class DeskSenses:
+    """Learns the room and reports events from the light sensor."""
     def __init__(self, sensor) -> None:
         self.sensor = sensor
         self.rest: float | None = None

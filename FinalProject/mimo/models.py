@@ -1,3 +1,5 @@
+"""Finds the speech model files on the Pi."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -6,7 +8,7 @@ REPO = Path(__file__).resolve().parents[2]
 LAB3_MODELS = REPO / "Lab 3" / "models"
 VOICE_MODELS = Path.home() / "voice_models"
 
-PARAKEET_NAME = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
+PARAKEET_NAME = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"  # speech to text
 PARAKEET_FILES = ("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt")
 PARAKEET_DIRS = (
     VOICE_MODELS / PARAKEET_NAME,
@@ -17,10 +19,10 @@ PARAKEET_URL = (
     f"{PARAKEET_NAME}.tar.bz2"
 )
 
-VOSK_DIR = VOICE_MODELS / "vosk" / "vosk-model-small-en-us-0.15"
+VOSK_DIR = VOICE_MODELS / "vosk" / "vosk-model-small-en-us-0.15"  # old speech to text, only a backup
 VOSK_URL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
 
-PIPER_NAME = "en_US-lessac-medium.onnx"
+PIPER_NAME = "en_US-lessac-medium.onnx"  # text to speech voice
 PIPER_DIRS = (
     VOICE_MODELS / "piper",
     REPO / "Lab 3" / "voices",
@@ -70,6 +72,7 @@ def _status(found) -> str:
 
 
 def report() -> str:
+    """List which speech models are installed."""
     parakeet = find_parakeet()
     vosk = find_vosk()
     piper = find_piper()

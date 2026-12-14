@@ -1,3 +1,5 @@
+"""The 7 inch face screen and the small status screen."""
+
 from __future__ import annotations
 
 import os
@@ -5,8 +7,8 @@ import socket
 import subprocess
 from pathlib import Path
 
-HCT_SIZE = (800, 480)
-PITFT_SIZE = (240, 135)
+HCT_SIZE = (800, 480)  # 7 inch screen
+PITFT_SIZE = (240, 135)  # Mini PiTFT
 DRM = Path("/sys/class/drm")
 
 
@@ -70,6 +72,7 @@ def detect_screen() -> str:
 
 
 class HctScreen:
+    """The 7 inch HDMI screen."""
     kind = "hct"
     mimo_kind = "hct"
     mimo_rotation = 0
@@ -105,6 +108,7 @@ def machine_addresses() -> tuple[str, list[str]]:
 
 
 def status_lines(host: str, ips: list[str], mood: str, score: int, angle: float | None) -> list[str]:
+    """Text for the small status screen."""
     lines = [host, *ips[:2]]
     tail = f"{mood} {score:+d}"
     if angle is not None:
@@ -143,6 +147,7 @@ def _font(ImageFont, size: int):
 
 
 class InfoScreen:
+    """Shows the IP address, mood, and head angle on the Mini PiTFT."""
     def __init__(self, display) -> None:
         self.display = display
         self._last = 0.0

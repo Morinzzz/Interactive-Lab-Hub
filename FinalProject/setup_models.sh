@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Gets the speech models MIMO needs. Run on the Pi: bash setup_models.sh
 
 set -euo pipefail
 

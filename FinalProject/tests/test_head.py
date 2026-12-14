@@ -1,3 +1,5 @@
+"""Tests for the head movement."""
+
 import unittest
 
 from mimo.app import Pet
