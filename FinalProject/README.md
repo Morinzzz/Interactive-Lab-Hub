@@ -271,7 +271,11 @@ In the video:
 
 ### Testing with people
 
-At the final presentation on December 7, classmates and a TA tried MIMO. They petted it and talked to it to see how it would react.
+**What we wanted to learn:** do people know how to interact with MIMO, and do its reactions (happy, mad, talking back) come across clearly?
+
+**How we tested:** we let people pet MIMO and talk to it, and watched how it reacted. Then we improved MIMO and tested again.
+
+**Round 1:** at the final presentation on December 7, classmates and a TA tried MIMO. They petted it and talked to it to see how it would react.
 
 <table>
 <tr>
@@ -286,7 +290,8 @@ At the final presentation on December 7, classmates and a TA tried MIMO. They pe
 
 | When and where | Who | What they did | What we saw | What we changed |
 |---|---|---|---|---|
-| Dec 7, final presentation in class | Classmates and a TA | Petted MIMO and talked to it | Petting got an instant happy face. The room was loud, so talking to MIMO was harder than in a quiet room. | We tuned MIMO's hearing to pick out the person right in front of it, even in a loud room. |
+| Round 1: Dec 7, final presentation in class | Classmates and a TA | Petted MIMO and talked to it | Petting got an instant happy face. The room was loud, so talking to MIMO was harder than in a quiet room. | We tuned MIMO's hearing to pick out the person right in front of it, even in a loud room. |
+| Round 2: Dec 13, after the changes (the video) | Mig | Woke MIMO up by talking, petted it, and asked it a question | MIMO woke up to the voice and turned to look. It was happy when petted and mad when petted too much, and it answered "Jupiter" to "What's the biggest planet?" | See the next steps below. |
 
 ### Next steps
 
