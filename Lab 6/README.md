@@ -1,6 +1,6 @@
 # Distributed Interaction
 
-**NAMES OF COLLABORATORS HERE**  Wenqing Pan(wp273 ); Mandy Mao(mm3599)；Sirapop Umnakkittikul(su97); Feiyu Zhou(fz283)
+**Team:** Wenqing Pan (wp273), Mandy Mao (mm3599), Sirapop Umnakkittikul (su97), Feiyu Zhou (fz283)
 
 
 

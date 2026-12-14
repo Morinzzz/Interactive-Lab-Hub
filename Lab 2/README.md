@@ -1,5 +1,5 @@
 # Interactive Prototyping: The Clock of Pi
-**NAMES OF COLLABORATORS HERE**
+**Team:**
 
 Feiyu Zhou
 Sirapop Umnakkittikul
@@ -284,6 +284,8 @@ Do take advantage of having done the previous iteration to refine and simplify y
 
 Video of my finished PiClock: https://drive.google.com/file/d/1DdapGa5ptk78G6kTJc_Fss_N8z1Q0pIL/view?usp=sharing
 
+Code: [`iclock/`](iclock/)
+
 I-Clock is more than a simple talking clock. In addition to announcing the current time, it has its own personality that changes depending on the time of day. In the morning, it may sound cheerful and energetic, while late at night, its voice becomes slower, sleepier, and more ready for bed.
 
 When the A button is pressed, I-Clock announces the current time and then gives a short message that matches that specific time of day. After receiving feedback, I improved this feature by using a free LLM API to generate messages that are more relevant to the current time. Instead of relying on a small set of pre-written responses, the clock can now generate a new message each time the button is pressed. This makes the interactions feel more natural and helps prevent the responses from becoming repetitive. For example, in the early morning, I-Clock might give an upbeat greeting to help start the day, while late at night, it may respond with a more relaxed or sleepy message.
@@ -293,6 +295,8 @@ The B button allows the user to repeat the most recent time announcement and mes
 The idea is entirely my own, but LLM is used to help with the implementation of the clock and debugging.  
 
 Video of Chick Clock: https://drive.google.com/file/d/1gunFrKUVHmzoLiF5AXv3eXD-Hc31A1sf/view?usp=drivesdk  
+
+Code: [`chick_clock/`](chick_clock/)
 
 Instead of only showing the time, Chick Clock turns the day and the school year into a small chick on the screen. The chick walks one full trip across the grass every minute, the sky changes with the hour, and the chick itself grows from an egg at the start of the year into later stages as the months pass. Late at night it looks sleepy; during the day it is awake and moving.  
 
